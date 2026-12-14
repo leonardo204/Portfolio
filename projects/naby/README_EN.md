@@ -14,6 +14,9 @@
 
 ## Overview
 
+- **Role**: Solo developer. Design, desktop app, learning engine
+- **Highlight**: Public releases on GitHub (macOS, Windows, Linux)
+
 **naby** is a desktop app in which the built-in agent **Naby** learns the user's decision criteria through conversation, measures how trustworthy that learning is, and expands its permissions only to that extent. Trust is computed solely from accuracy records, not conversation count. Before important decisions, Naby records its own recommendation and asks first; whether the user's choice matched becomes its score. Everything learned (memories, skills, commands, agents) stays on the user's computer and is not tied to any AI vendor. It is used as the personal agent client in the company's AI Native environment.
 
 Naby doesn't work alone. It brings user-defined **participant** agents into the conversation to share the work, and Naby handles the final wrap-up. With voice input, Tailscale remote access, and a phone UI, the naby on your office PC is usable from anywhere.

@@ -14,6 +14,8 @@
 ## Overview
 
 - **Period**: 2012 - 2022 (~10 years)
+- **Role**: STB middleware integration and development, UI/UX services
+- **Highlight**: 30+ formal projects for 8+ Korean cable TV operators
 - **Domain**: Cable TV Set-Top Box (STB) middleware development & device integration
 - **Scale**: 30+ formal projects
 - **Target MSOs**: TBroad, Jeju Broadcasting, LGHV, DLive, CCS, KCTV, HCN, JCN, etc.

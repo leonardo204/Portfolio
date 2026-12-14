@@ -12,6 +12,9 @@
 
 ## Overview
 
+- **Role**: Solo developer
+- **Highlight**: Released on the Mac App Store
+
 **MarkdownEditor** is a native macOS markdown editor that displays editor and preview side by side with instant reflection of edits. It renders Mermaid diagrams and PlantUML sequence diagrams in real-time, and provides synchronized scrolling between editor and preview.
 
 Designed for developers and technical writers, this app significantly enhances productivity in markdown document creation.

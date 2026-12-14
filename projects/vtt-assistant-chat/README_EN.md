@@ -13,9 +13,31 @@
 
 ## Overview
 
+- **Role**: Wake-up model PL across KT Speech Lab, Vietnam QA and VTT
+- **Highlight**: Led 5 model releases (Jan to Apr), shipped a fixed model on the day of the VP demo issue
+
 **VTT Media AI Agent Chat** is an Electron-based desktop application for testing the integration between STB (Set-Top Box) terminal Agent Client and Media AI Agent Platform.
 
 It provides various features including multi-turn/single-turn conversation management, recommendation system, and content visualization, allowing you to test interactions with AI agents through an intuitive Telegram-style UI.
+
+---
+
+## Contributions
+
+### Project delivery
+- As Wake-up model PL, coordinated KT Speech Lab, the Vietnam QA team and VTT through 5 model releases (Jan to Apr), covering local UT, Assistant integration and delivery to VTT
+- When wake-word recognition issues surfaced at the February VP demo, delivered an Assistant with the improved model the same day and distributed audio dump and log collection guides, supporting the customer sign-off conditions and root cause analysis
+- Led UAT and FAT deliverables: sLLM UAT follow-up requirements, Wake-up FAT documents, and training data requests (Knowledge QA, Guardrail)
+
+### AI technical support
+- Introduced KWS recognition flags in Assistant logs to diagnose missed wake words, feeding the results into improved model 3.0.8
+- Documented Wake-up test criteria (95%+ recognition in clean conditions, 85%+ in noise), source training data and SDK structure for the project team
+- Caught a loading error in new model 4.0.1 early from logs and summarized customer test results by intent for the model team
+
+### Building in-house know-how
+- Kept per-version release notes and UT results for the Wake-up model in Confluence
+- Established a 3-stage analysis of wake-word issues: microphone input, AEC preprocessing, engine decision
+- Documented a reusable verification process: noise and reverberation tests, audio dumps, log analysis
 
 ---
 

@@ -13,6 +13,9 @@
 
 ## Overview
 
+- **Role**: Solo developer. Planning, UI, iOS app, server
+- **Highlight**: Released on the App Store
+
 **HamzziDiet** removes the friction from diet logging. Photograph a digital scale display or a meal, and AI reads the number or identifies the dishes and fills the entry in for you. It subtracts Apple Health activity burn from your intake to show today's net calories, and lets you stack annual, monthly, and short-term goals at the same time. When you create a goal, the path from your starting weight to the target is split into stages, and rewards you registered are hidden at random stages along the way. Records are stored on device, with optional CloudKit sync limited to your own devices. The mascot Hamzzi surfaces coaching cards based on the time of day and your actual logging activity.
 
 ---

@@ -14,6 +14,9 @@
 
 ## Overview
 
+- **Role**: Tech Lead. Chatbot and anomaly detection design, team leadership
+- **Highlight**: Product demo at IBC 2026
+
 **RMS** (Remote Management System) is a product for remotely managing Android TV set-top boxes, operated for a major domestic IPTV provider. This project adds AI capabilities to that product.
 
 Three pieces were built: an **agentic chatbot** that lets operators handle devices through conversation instead of navigating dashboards, **anomaly detection models** that catch abnormal signals in device logs, and an **anomaly detection agent** that explains the cause and recommends actions. I led development across all three and owned the AI direction for the RMS product as a whole.
