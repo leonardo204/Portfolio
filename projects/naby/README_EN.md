@@ -2,72 +2,99 @@
 
 🌐 **Language**: [한국어](./README.md) | [English](./README_EN.md)
 
-> Naby — a local-first personal AI agent that learns trust and gradually expands its delegation scope
+> A local-first personal AI agent desktop app whose delegation scope grows as it learns you
 
 ![Platform](https://img.shields.io/badge/platform-macOS%20·%20Windows%20·%20Linux-000000)
 ![Electron](https://img.shields.io/badge/Electron-43-47848F?logo=electron&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
 ![Claude Agent SDK](https://img.shields.io/badge/Claude%20Agent%20SDK-D97757?logo=anthropic&logoColor=white)
+![Release](https://img.shields.io/github/v/release/leonardo204/naby?label=release)
 
 ---
 
 ## Overview
 
-**naby** is a **local-first personal agent desktop app** that learns the user's judgment patterns and gradually expands its delegation authority based on demonstrated trustworthiness. All learned data—memories, skills, commands, and agent profiles—stays on the user's computer and remains independent of any AI vendor. It serves as the personal agent client for an in-house AI Native environment.
+**naby** is a desktop app in which the built-in agent **Naby** learns the user's decision criteria through conversation, measures how trustworthy that learning is, and expands its permissions only to that extent. Trust is computed solely from accuracy records, not conversation count. Before important decisions, Naby records its own recommendation and asks first; whether the user's choice matched becomes its score. Everything learned (memories, skills, commands, agents) stays on the user's computer and is not tied to any AI vendor. It is used as the personal agent client in the company's AI Native environment.
 
-At its core is **Naby**, an embedded agent that learns the user's decision-making criteria through conversation, records its own recommendation first, and then compares it against the user's actual choice. It expands execution permissions only when it reaches an accuracy rate that is statistically hard to attribute to chance, and downgrades authority—with stated reasons—when its predictions diverge.
+Naby doesn't work alone. It brings user-defined **participant** agents into the conversation to share the work, and Naby handles the final wrap-up. With voice input, Tailscale remote access, and a phone UI, the naby on your office PC is usable from anywhere.
 
 ---
 
 ## Key Features
 
-### Trust-Staged Autonomy (🥚 → 🐛 → 🛡 → 🦋)
+### Trust-Stage Autonomy
 
-| Stage | Capabilities | Auto-Execute |
-|-------|--------------|--------------|
-| 🥚 Egg | Reading, research, draft creation | 1 step |
-| 🐛 Caterpillar | Same as egg (different learning volume) | 1 step |
-| 🛡 Chrysalis | Reversible changes (file writes, edits) | 3 steps |
-| 🦋 Butterfly | Irreversible operations, multi-step delegation | User-configurable |
+| Stage | Scope | Auto-steps |
+|-------|-------|------------|
+| Egg | Read, research, draft | 1 step |
+| Caterpillar | Same as Egg (more learning) | 1 step |
+| Chrysalis | Reversible changes (file write, edit) | 3 steps |
+| Butterfly | Everything incl. irreversible work, multi-step delegation | User-configured |
 
-Trust grades are calculated purely from **accuracy records**, not conversation frequency—never from self-assessment or guesswork.
+- Promotion requires accuracy unlikely to be chance; mismatched judgments cause demotion with reasons
+- Out-of-scope requests get the reason, alternatives, and the remaining figures to the next stage, computed from real records
+- **Fast-growth session**: a dedicated conversation that validates recommendations with questions and practice items (practice counts at half weight)
 
-### Conversational Memory Learning
-- Suggests memorable facts during conversation; only user-approved facts inject into future turns
-- Session retrospectives find user corrections and reflect them in performance metrics
-- Repeated confirmations across sessions raise confidence
-- When a new fact conflicts with a stored memory, the old record is replaced with an audit trail preserved
-- Learns style preferences (endings, document formats, conclusion-first approach) per task type
+### Learning and Memory
+- **In-conversation memory**: remembers facts immediately with "Remembered · Undo", used from the next turn after background review
+- **Memory tiers**: recent → memory → pinned; recent memories that don't recur fade
+- **Memory documents**: organized into user, working-style, per-project, and per-topic docs readable like a small wiki, with full history and undo
+- **Session retrospectives**: finds work done without asking that the user later corrected, and reflects it in the score
+- **Style learning**: per-task preferences such as endings, document format, conclusion-first (global tone changes need approval)
+- **Standing instructions**: instructions in settings (language, tone, reporting) apply to every project and session
 
-The user owns their memory—full view, search, edit, and delete. No automatic deletion occurs.
+### Response Rewriting
+- When the model answers in a language or tone the user doesn't use, rewrites language and tone only before output, keeping meaning
+- Preserves code, commands, paths, numbers, identifiers; discards failed rewrites and shows the original
+- Repeated deviations trigger pre-instructions to reduce rewrite calls
 
-### Response Reprocessing
-Before output, if a response uses language or tone the user doesn't employ, it is rewritten to preserve meaning while adjusting style. Code, commands, paths, numbers, and identifiers are protected. Repeated deviations trigger pre-prompt injection to reduce rewrite calls.
+### Conversation Participants (Multi-Agent)
+- Multiple agents in one conversation; Naby acts as manager and routes work, or address directly with `@name`
+- Per-participant identity, instructions, knowledge, guardrails, MCP servers, skills, and model (Naby drafts them on request)
+- Participants split independent work across subagents in parallel (up to 6 per reply)
+- Recommends a participant when the same specialized task repeats three or more times
+- **Antigravity CLI (agy) participant**: uses the user's installed and logged-in agy as a runner; file writes and commands go through Naby's approval rules
+- **Aside browser participant**: delegates web UI work to a browser that uses the user's own logins (including SSO)
 
-### Background Task Reporting
-naby owns child processes and receives termination events, opening a report turn in the relevant session.
-- Session message + unread badge (default)
-- OS notification (app out of focus or viewing a different session)
-- Telegram escalation (if configured)
+### Voice Input
+- Real-time transcription **on this computer** via the composer mic (NVIDIA Nemotron ASR Streaming 0.6B; audio never leaves the machine)
+- On send, Haiku fixes recognition errors only and shows the changes and original under the bubble
+- Works from remote browsers and phones too (transcription runs on the PC hosting naby)
 
-### Multi-Engine Support
+### Background Jobs
+- naby owns child processes, receives exit events, and opens a report turn in the session
+- Delivery: session message and unread badge (default), OS notification, Telegram
+- **Review-fix loops** run in the background to check and fix multiple documents against a standard (reviewers read only; fixers edit only assigned files)
+
+### Remote Use
+- **Tailscale remote access**: the server listens only on `127.0.0.1` and is reachable only via the Tailscale private network (`tailscale serve`, HTTPS); other accounts are rejected
+- Device pairing with QR and a one-time 8-digit code, per-device revocation, auto-expiry after 30 days unused
+- Phone UI: session list, chat, tool approval and rejection
+- Device handoff: composer drafts saved per session to continue on another device
+- Telegram bot: messages become session turns, approvals answered with buttons
+
+### Multiple Engines
 
 | Engine | Method |
 |--------|--------|
-| Claude (subscription) | Local Claude Code login · multi-account manual switching |
-| Anthropic · OpenAI · Google Gemini · Azure OpenAI · Amazon Bedrock | API keys |
-| ChatGPT (subscription) | OAuth (development mode) |
+| Claude (subscription) | Local Claude Code login, multi-account register and switch, plan usage limits |
+| Anthropic · OpenAI · Google Gemini · Azure OpenAI · Amazon Bedrock | API key |
+| ChatGPT (subscription) | OAuth (personal development) |
 
-### Remote Operation via Telegram
-Connect to a session via a Telegram bot, where messages become turns. Approval questions are sent to Telegram; the user responds via buttons to continue work and receives results on completion.
+- **Auto model selection**: picks Haiku, Sonnet, Opus, or Fable based on the request
+- Long conversations reuse the same Claude session and send only new messages to save tokens
 
-### Harness Ownership
-Skills, commands, and sub-agents (harnesses) are stored in `~/.naby`. External assets (e.g., Claude Code exports) become naby-owned copies with no further vendor-directory connection. User-installed skills are active by default; imported items arrive inactive.
+### Harness and Connections
+- Skills, commands, and subagents (harness) stored in `~/.naby`; external assets copied as naby-owned copies
+- **Org harness**: downloads and verifies org harness packages from Skill Hub and loads skills on demand
+- **MCP connections**: Notion, Linear, Asana, Sentry, Atlassian connect via browser login (OAuth) without keys
 
-### More
-- **Session continuation**: When context fills, summarizes context and inherits the session environment (project links, memories, plan mode, Telegram integration)
-- **Scheduled tasks**: Named times, intervals, or cron expressions let naby initiate turns autonomously
-- **Agent export**: Exports a trained agent to a file for import on another device (trust grades recalculate from records rather than being transferred)
+### Other Features
+- Message queue, file and folder attachments, project groups
+- Read-only reference to other projects' files and git history; delegate to other tabs and receive answers (by sidebar number)
+- Session continuation (summary and environment carried over), context clear, scheduled jobs (time, interval, cron)
+- On failure, shows the provider's raw error and the setting to change
+- Agent export (trust level is not transferred; recomputed from records)
 
 ---
 
@@ -78,10 +105,12 @@ Skills, commands, and sub-agents (harnesses) are stored in `~/.naby`. External a
 | **Platform** | Electron 43 (macOS · Windows · Linux) |
 | **Language** | TypeScript 5.9 (ES Modules) |
 | **Agent Core** | Anthropic Claude Agent SDK |
-| **AI SDK** | Vercel AI SDK — Anthropic · OpenAI · Google · Azure · Bedrock · MCP |
+| **AI SDK** | Vercel AI SDK (Anthropic · OpenAI · Google · Azure · Bedrock · MCP) |
+| **External Agents** | Antigravity CLI (ACP), Aside browser |
+| **Speech** | transcribe-cpp, NVIDIA Nemotron ASR Streaming (on-device) |
+| **Remote** | Tailscale (`tailscale serve`), QR device pairing, Telegram Bot |
 | **Validation** | zod |
 | **Build** | esbuild · tsx · electron-builder · electron-updater |
-| **Integration** | Telegram Bot, MCP |
 
 ---
 
@@ -90,73 +119,98 @@ Skills, commands, and sub-agents (harnesses) are stored in `~/.naby`. External a
 ```mermaid
 graph TD
     User([User]) --> UI[Electron UI]
+    Remote[Remote browser · Phone<br/>Tailscale] --> Core
     Tele[Telegram Bot] --> Core
+    Mic[Voice input<br/>on-device ASR] --> UI
 
     subgraph Core[Naby Agent Core]
-        Agent[Naby Agent<br/>Claude Agent SDK]
-        Trust[Trust Engine<br/>accuracy-record based]
-        Rewrite[Response Reprocessing]
+        Agent[Naby agent<br/>Claude Agent SDK]
+        Trust[Trust engine<br/>accuracy records]
+        Rewrite[Response rewriting]
+        Router[Auto model selection]
         Agent --> Trust
         Agent --> Rewrite
+        Agent --> Router
     end
 
     UI --> Core
 
-    subgraph Local[Local Store ~/.naby]
-        Mem[(Memories)]
-        Harness[Skills · Commands · Sub-agents]
+    subgraph Parts[Participants]
+        P1[User-defined participants]
+        P2[Antigravity CLI]
+        P3[Aside browser]
+    end
+
+    Agent -->|"@name delegation"| Parts
+
+    subgraph Local[Local storage ~/.naby]
+        Mem[(Memories · memory docs)]
+        Harness[Skills · Commands · Subagents]
     end
 
     Core --> Local
 
-    subgraph Engines[Multi-Engine]
+    subgraph Engines[Multiple engines]
         Claude[Claude subscription]
-        API[Anthropic · OpenAI · Gemini<br/>Azure · Bedrock]
+        API[Anthropic · OpenAI · Gemini<br/>Azure · Bedrock · ChatGPT]
     end
 
     Core --> Engines
 
-    Agent -.->|background task| Jobs[Child Processes]
-    Jobs -.->|termination report| Core
+    Agent -.->|Background jobs| Jobs[Child processes · review loops]
+    Jobs -.->|Exit event report| Core
 ```
 
 ---
 
-## Challenges and Solutions
+## Challenges & Solutions
 
 ### 1. Balancing Autonomy and Control
-**Challenge**: A personal agent that is too passive is useless, while one that is too aggressive is dangerous. A clear criterion for how far to auto-execute was needed.
+**Challenge**: A personal agent that is too passive is useless; too aggressive is dangerous. A clear rule was needed for how far it may act automatically.
 
-**Solution**: Designed a 4-stage trust model (🥚 Egg → 🐛 Caterpillar → 🛡 Chrysalis → 🦋 Butterfly). The agent records its own recommendation first and compares it against the user's actual choice, advancing only upon reaching a statistically significant accuracy rate and downgrading—with reasons—when predictions diverge.
+**Solution**: Designed a four-stage trust model (Egg, Caterpillar, Chrysalis, Butterfly). The agent records its recommendation first and compares it with the user's actual choice, promoting only at statistically significant accuracy and demoting with reasons when it diverges.
 
-### 2. Data Sovereignty and Vendor Independence
-**Challenge**: Sensitive personal data—judgment patterns and memories—should not be entrusted to any single AI vendor, while still allowing free switching between multiple engines.
+### 2. Data Ownership and Vendor Independence
+**Challenge**: Sensitive data such as personal judgment patterns and memories should not be entrusted to one AI vendor, while engines must remain freely swappable.
 
-**Solution**: Stored all learned data local-first on the user's computer (`~/.naby`) and abstracted Anthropic, OpenAI, Gemini, Azure, and Bedrock behind the Vercel AI SDK. Harnesses are also copied as naby-owned copies, severing their connection to vendor directories.
+**Solution**: All learning data is stored on the user's computer (`~/.naby`), and Vercel AI SDK abstracts Anthropic, OpenAI, Gemini, Azure, and Bedrock. The harness is copied as naby-owned copies, cutting links to vendor directories. Memories, harness, and Naby behave the same regardless of engine.
 
-### 3. Dissonance with the User's Writing Style
-**Challenge**: When agent responses use expressions or tone the user doesn't employ, trust in delegation erodes.
+### 3. Multi-Agent Collaboration and Accountability
+**Challenge**: With several agents in one conversation, ownership of work blurs, and external tools (agy, browser) could perform risky actions without approval.
 
-**Solution**: Reprocessed responses before output to preserve meaning while rewriting style to match the user. Code, paths, numbers, and identifiers are protected, and repeated deviations trigger pre-prompt injection to reduce rewrite calls altogether.
+**Solution**: Naby acts as manager, reading user messages first, routing to the right participant, and handling the wrap-up. File writes and commands from external runners all pass through Naby's approval rules, and each speaker reuses its own session so usage stays flat in long conversations.
+
+### 4. Remote Use Without Data Leaving the PC
+**Challenge**: Users wanted to use the office PC's naby from home or a phone without uploading data to an external server or exposing ports to the internet.
+
+**Solution**: The server listens only on `127.0.0.1` and is reachable only through the Tailscale private network. Only the same account is allowed, devices pair via one-time code and QR, and each can be revoked. Voice transcription also runs on the PC hosting naby, so audio never leaves it.
+
+### 5. Mismatch with the User's Writing Style
+**Challenge**: Responses using expressions or tone the user never uses erode delegation trust.
+
+**Solution**: Responses are rewritten before output, changing only language and tone while keeping meaning. Code, paths, numbers, and identifiers are preserved, and repeated deviations are handled by pre-instruction injection to reduce rewrite calls.
 
 ---
 
 ## Role & Contributions
 
-- Designed and implemented the 4-stage trust-based autonomous delegation model
-- Developed the local-first memory store and conversational learning system
-- Integrated multi-engine abstraction via the Vercel AI SDK
-- Implemented the response reprocessing (style-alignment) pipeline
-- Integrated background task reporting and Telegram remote operation
-- Packaged and auto-updated the Electron cross-platform build (macOS · Windows · Linux)
+- Designed and implemented autonomous delegation based on a four-stage trust model
+- Built local-first memory storage, memory tiers and documents, and session-retrospective learning
+- Integrated conversation participants (multi-agent), Antigravity CLI, and Aside browser
+- Implemented on-device voice input with recognition-error correction
+- Implemented Tailscale remote access, phone UI, and Telegram remote operation
+- Multi-engine abstraction with Vercel AI SDK and auto model selection
+- Integrated org harness (Skill Hub) and OAuth MCP connections
+- Cross-platform Electron packaging (macOS, Windows, Linux) and auto-update
 
 ---
 
 ## Links
 
 - **GitHub**: [leonardo204/naby](https://github.com/leonardo204/naby)
+- **Download**: [Latest release](https://github.com/leonardo204/naby/releases/latest)
 - **Contact**: zerolive7@gmail.com
 
 ---
 
-*naby is a local-first personal AI agent that builds trust from evidence, aiming for an environment where the user fully owns their memory and delegation.*
+*naby is a local-first personal AI agent that proves trust through records, aiming for an environment where users fully own their memories and delegation.*
