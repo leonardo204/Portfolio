@@ -14,12 +14,37 @@
 
 ## Overview
 
-- **Role**: Solo developer. Design, desktop app, learning engine
-- **Highlight**: Public releases on GitHub (macOS, Windows, Linux)
+- **Role**: Solo developer. Design, desktop app, learning engine, in-house rollout and training
+- **Highlight**: Adopted as an official tool of the company's AX program (AI client for non-developers), public releases on GitHub
 
-**naby** is a desktop app in which the built-in agent **Naby** learns the user's decision criteria through conversation, measures how trustworthy that learning is, and expands its permissions only to that extent. Trust is computed solely from accuracy records, not conversation count. Before important decisions, Naby records its own recommendation and asks first; whether the user's choice matched becomes its score. Everything learned (memories, skills, commands, agents) stays on the user's computer and is not tied to any AI vendor. It is used as the personal agent client in the company's AI Native environment.
+**naby** is a desktop app in which the built-in agent **Naby** learns the user's decision criteria through conversation, measures how trustworthy that learning is, and expands its permissions only to that extent. Trust is computed solely from accuracy records, not conversation count. Before important decisions, Naby records its own recommendation and asks first; whether the user's choice matched becomes its score. Everything learned (memories, skills, commands, agents) stays on the user's computer and is not tied to any AI vendor. It started as a personal project and is now the official AI client for non-developers in KT Altimedia's AX (AI transformation) program.
 
 Naby doesn't work alone. It brings user-defined **participant** agents into the conversation to share the work, and Naby handles the final wrap-up. With voice input, Tailscale remote access, and a phone UI, the naby on your office PC is usable from anywhere.
+
+---
+
+## In-house Adoption
+
+naby began as a personal project and, through the company-wide AX-TF (AI transformation task force), became an official tool of KT Altimedia's AX program.
+
+| Period | What happened |
+|------|------|
+| 2026.08 | - Started as a personal project<br>- First used inside the Business Innovation team |
+| 2026.10 | - Introduced at an AX-TF session as the "common harness and non-developer tool", with a hands-on install<br>- Each team installed naby and piloted it on one ongoing task |
+| 2026.11 | - Added participants, browser (Aside) integration and remote access based on field requests |
+| 2026.12 | - Listed as the non-developer client among the AX program's four official tools (Claude Code with common MCP, Skill Hub with plugins, naby) |
+
+### Link to the development AX support system
+- Ships with the company's common harness (altimedia-harness: document policy, task-type skills and hooks) by default.
+- Developers run it as a Claude Code plugin; non-developers who are not comfortable with a terminal run **the same skills and the same hooks** through naby, so the whole organization shares one document policy and one set of development know-how.
+- Automatically installs the organization harness published on the in-house Skill Hub, and connects Confluence and Jira with a single sign-in.
+- naby usage counts toward the company's harness adoption metrics.
+
+### Field use cases
+- Business Strategy team: summarizing overseas partner status boards and weekly reports; everyday Confluence research and uploads for proposals and design work
+- Delivery team: piloted for spec reviews, Confluence space cleanup and building work skills
+- Corporate Planning: writing the intellectual-property management reference document
+- Business divisions: drafting outsourcing contracts from the standard template, about 3-5 minutes once documents are ready
 
 ---
 
@@ -197,6 +222,7 @@ graph TD
 
 ## Role & Contributions
 
+- Introduced naby and the common harness at the AX-TF, ran install sessions and supported team pilots
 - Designed and implemented autonomous delegation based on a four-stage trust model
 - Built local-first memory storage, memory tiers and documents, and session-retrospective learning
 - Integrated conversation participants (multi-agent), Antigravity CLI, and Aside browser
